@@ -25,7 +25,6 @@ $smallSpacing: 0.5em;
   font-family: "Yantramanav", sans-serif;
   font-size: $headerPrimarySize;
   color: $textPrimaryColor;
-  text-transform: capitalize;
 }
 
 %bodyPrimary {
@@ -192,7 +191,6 @@ $smallSpacing: 0.5em;
   display: grid;
   grid-auto-rows: min-content;
   grid-gap: $smallSpacing;
-  margin-top: $primarySpacing;
 
   .languageItem {
     display: grid;
@@ -244,6 +242,12 @@ $smallSpacing: 0.5em;
     text-transform: uppercase;
     font-size: 0.85em;
   }
+
+  .companyNote {
+    @extend %bodyPrimary;
+    font-style: italic;
+    font-size: 0.85em;
+  }
 }
 
 .rightColumn {
@@ -263,8 +267,16 @@ $smallSpacing: 0.5em;
     @extend %headerPrimary;
   }
 
-  & > .jobTitle ~ .jobTitle {
-    margin-top: 10px;
+  & > ul + .jobTitle {
+    margin-top: 8px;
+  }
+
+  .jobDates {
+    @extend %bodyPrimary;
+    font-weight: 400;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    margin-left: 0.5em;
   }
 
   .jobDescription,
@@ -276,6 +288,40 @@ $smallSpacing: 0.5em;
 }
 
 @media print {
+  /*
+    Page setup: A4, header bleeds to the top edge on page 1,
+    following pages get a top margin. Side margins come from .resumeBody padding.
+  */
+  @page {
+    size: A4;
+    margin: 12mm 0;
+  }
+
+  @page :first {
+    margin-top: 0;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Never split an entry across pages */
+  .experienceItem,
+  .projectItem,
+  .educationItem,
+  .outreachItem,
+  .languageItem,
+  .skillsSection,
+  .projectsSection {
+    break-inside: avoid;
+  }
+
+  /* Keep section titles with their first entry */
+  .sectionHeader {
+    break-after: avoid;
+  }
+
   .description {
     font-size: 12px;
   }
@@ -306,7 +352,8 @@ $smallSpacing: 0.5em;
       font-size: 14px;
     }
 
-    .dateRange {
+    .dateRange,
+    .companyNote {
       font-size: 12px;
     }
   }
@@ -316,6 +363,10 @@ $smallSpacing: 0.5em;
     .degreeTitle,
     .outreachTitle {
       font-size: 14px;
+    }
+
+    .jobDates {
+      font-size: 11px;
     }
 
     .jobDescription,
